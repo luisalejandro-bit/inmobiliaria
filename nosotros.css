@@ -1,0 +1,234 @@
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --primary:     #1e3a8a;      
+  --accent:      #c2410c;      
+  --gold:        #d97706;      
+  --dark:        #0f172a;
+  --gray:        #475569;
+  --light:       #f8fafc;
+  --white:       #ffffff;
+  --shadow:      0 8px 24px rgba(0,0,0,0.09);
+  --radius:      14px;
+}
+
+body {
+  font-family: 'Inter', system-ui, sans-serif;
+  background: var(--light);
+  color: var(--dark);
+  line-height: 1.7;
+}
+
+/* Header */
+header {
+  background: white;
+  box-shadow: 0 3px 14px rgba(0,0,0,0.07);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.container {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+.header-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.4rem 0;
+}
+
+.logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.1rem;
+  font-weight: 700;
+  color: var(--primary);
+  text-decoration: none;
+}
+
+.nav-list {
+  display: flex;
+  list-style: none;
+  gap: 2.4rem;
+}
+
+.nav-list a {
+  text-decoration: none;
+  color: var(--dark);
+  font-weight: 500;
+  transition: color 0.25s ease;
+}
+
+.nav-list a:hover,
+.nav-list a.active {
+  color: var(--accent);
+}
+
+/* Hero section (más sobrio que en inicio) */
+.hero {
+  height: 60vh;
+  min-height: 500px;
+  background: linear-gradient(rgba(30, 58, 138, 0.68), rgba(30, 58, 138, 0.82)),
+              url('../images/nosotros-hero.jpg') center/cover no-repeat;
+  color: white;
+  display: flex;
+  align-items: center;
+  text-align: center;
+}
+
+.hero-content {
+  max-width: 820px;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+.hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(3rem, 7vw, 5.2rem);
+  margin-bottom: 1.2rem;
+  text-shadow: 0 3px 12px rgba(0,0,0,0.5);
+}
+
+.hero p {
+  font-size: 1.45rem;
+  max-width: 680px;
+  margin: 0 auto;
+  opacity: 0.95;
+}
+
+/* Sección principal */
+.section {
+  padding: 7rem 0 9rem;
+}
+
+.section-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 3rem;
+  text-align: center;
+  margin-bottom: 2.5rem;
+  color: var(--dark);
+}
+
+.section p {
+  max-width: 820px;
+  margin: 0 auto 3rem;
+  font-size: 1.18rem;
+  text-align: center;
+  color: var(--gray);
+}
+
+/* Tarjetas Misión / Visión / Valores */
+.values-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 2.5rem;
+  margin-top: 2rem;
+}
+
+.value-card {
+  background: var(--white);
+  padding: 2.2rem;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  transition: all 0.35s ease;
+  text-align: center;
+}
+
+.value-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 16px 40px rgba(194, 65, 12, 0.14);
+}
+
+.value-card h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.85rem;
+  color: var(--primary);
+  margin-bottom: 1.2rem;
+}
+
+.value-card p,
+.value-card ul {
+  font-size: 1.08rem;
+  color: var(--gray);
+}
+
+.value-card ul {
+  list-style: none;
+  padding: 0;
+  text-align: left;
+  margin-top: 0.8rem;
+}
+
+.value-card li {
+  margin-bottom: 0.9rem;
+  position: relative;
+  padding-left: 1.8rem;
+}
+
+.value-card li::before {
+  content: "•";
+  color: var(--accent);
+  position: absolute;
+  left: 0;
+  font-size: 1.4rem;
+  line-height: 1;
+}
+
+/* Footer */
+footer {
+  background: var(--dark);
+  color: #e2e8f0;
+  padding: 5rem 0 2.5rem;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 3.5rem;
+  margin-bottom: 3rem;
+}
+
+.footer-grid h3 {
+  color: var(--accent);
+  font-size: 1.4rem;
+  margin-bottom: 1.3rem;
+}
+
+.copyright {
+  text-align: center;
+  border-top: 1px solid #334155;
+  padding-top: 2.5rem;
+  font-size: 0.95rem;
+  opacity: 0.85;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .section { padding: 5.5rem 0 7rem; }
+  .section-title { font-size: 2.6rem; }
+}
+
+@media (max-width: 768px) {
+  .header-inner { flex-direction: column; gap: 1.3rem; padding: 1.2rem 0; }
+  .nav-list { gap: 1.6rem; font-size: 0.95rem; flex-wrap: wrap; justify-content: center; }
+  
+  .hero { height: 55vh; min-height: 420px; }
+  .hero h1 { font-size: 3.2rem; }
+  .hero p { font-size: 1.25rem; }
+  
+  .section { padding: 4.5rem 0 6rem; }
+  .values-grid { gap: 2rem; }
+}
+
+@media (max-width: 480px) {
+  .container { padding: 0 1.2rem; }
+  .section-title { font-size: 2.2rem; }
+}

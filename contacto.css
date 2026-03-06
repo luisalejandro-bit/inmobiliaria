@@ -1,0 +1,228 @@
+/* ==========================================================================
+   contacto.css - Estilo para la página "Contacto"
+   ========================================================================== */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --primary:     #1e3a8a;      /* Azul marino - confianza */
+  --accent:      #c2410c;      /* Terracota cálido - CTA y detalles */
+  --gold:        #d97706;      /* Dorado sutil */
+  --dark:        #0f172a;
+  --gray:        #475569;
+  --light:       #f8fafc;
+  --white:       #ffffff;
+  --success:     #10b981;      /* Verde éxito (para hover/focus) */
+  --shadow-form: 0 10px 40px rgba(30, 58, 138, 0.12);
+  --radius:      14px;
+}
+
+body {
+  font-family: 'Inter', system-ui, sans-serif;
+  background: var(--light);
+  color: var(--dark);
+  line-height: 1.7;
+}
+
+/* Header */
+header {
+  background: white;
+  box-shadow: 0 3px 16px rgba(0,0,0,0.07);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.container {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+.header-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.5rem 0;
+}
+
+.logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: var(--primary);
+  text-decoration: none;
+}
+
+.nav-list {
+  display: flex;
+  list-style: none;
+  gap: 2.5rem;
+}
+
+.nav-list a {
+  text-decoration: none;
+  color: var(--dark);
+  font-weight: 500;
+  transition: color 0.25s ease;
+}
+
+.nav-list a:hover,
+.nav-list a.active {
+  color: var(--accent);
+}
+
+/* Sección principal */
+.section {
+  padding: 7rem 0 9rem;
+}
+
+.section-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 3.4rem;
+  text-align: center;
+  margin-bottom: 1.5rem;
+  color: var(--dark);
+}
+
+.intro-text {
+  text-align: center;
+  max-width: 720px;
+  margin: 0 auto 4rem;
+  font-size: 1.25rem;
+  color: var(--gray);
+}
+
+/* Formulario */
+.form-container {
+  max-width: 680px;
+  margin: 0 auto;
+}
+
+.form-grid {
+  display: grid;
+  gap: 1.8rem;
+}
+
+input,
+textarea {
+  width: 100%;
+  padding: 1.15rem 1.4rem;
+  border: 2px solid #e2e8f0;
+  border-radius: var(--radius);
+  font-size: 1.05rem;
+  font-family: inherit;
+  transition: all 0.3s ease;
+  background: white;
+}
+
+input:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 4px rgba(194, 65, 12, 0.12);
+}
+
+textarea {
+  min-height: 160px;
+  resize: vertical;
+}
+
+button[type="submit"] {
+  background: var(--primary);
+  color: white;
+  border: none;
+  padding: 1.25rem 2.8rem;
+  font-size: 1.15rem;
+  font-weight: 600;
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin: 1rem auto 0;
+  display: block;
+}
+
+button[type="submit"]:hover {
+  background: var(--accent);
+  transform: translateY(-3px);
+  box-shadow: 0 8px 24px rgba(194, 65, 12, 0.25);
+}
+
+/* Información de contacto */
+.contact-info {
+  margin-top: 6rem;
+  text-align: center;
+}
+
+.contact-info h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.2rem;
+  margin-bottom: 2rem;
+  color: var(--primary);
+}
+
+.contact-info p {
+  font-size: 1.18rem;
+  margin-bottom: 1rem;
+  color: var(--gray);
+}
+
+.contact-info p strong {
+  color: var(--dark);
+  font-weight: 600;
+}
+
+/* Footer */
+footer {
+  background: var(--dark);
+  color: #e2e8f0;
+  padding: 5.5rem 0 3rem;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 3.5rem;
+  margin-bottom: 4rem;
+}
+
+.footer-grid h3 {
+  color: var(--accent);
+  font-size: 1.45rem;
+  margin-bottom: 1.4rem;
+}
+
+.copyright {
+  text-align: center;
+  border-top: 1px solid #334155;
+  padding-top: 2.8rem;
+  font-size: 0.98rem;
+  opacity: 0.85;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .section { padding: 6rem 0 7.5rem; }
+  .section-title { font-size: 2.9rem; }
+}
+
+@media (max-width: 768px) {
+  .header-inner { flex-direction: column; gap: 1.4rem; padding: 1.3rem 0; }
+  .nav-list { gap: 1.8rem; font-size: 0.97rem; flex-wrap: wrap; justify-content: center; }
+  
+  .section { padding: 5rem 0 6.5rem; }
+  .section-title { font-size: 2.6rem; }
+  .intro-text { font-size: 1.1rem; }
+  
+  button[type="submit"] { width: 100%; padding: 1.2rem; }
+}
+
+@media (max-width: 480px) {
+  .container { padding: 0 1.2rem; }
+  .section-title { font-size: 2.3rem; }
+  .contact-info h3 { font-size: 1.9rem; }
+}
